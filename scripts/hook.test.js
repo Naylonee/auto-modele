@@ -7,12 +7,15 @@ const REAL_PLUGINS = path.join(os.homedir(), ".claude", "plugins", "cache", "con
 const relayJs = (() => { try { return fs.readdirSync(REAL_PLUGINS).sort().reverse().map((v) => path.join(REAL_PLUGINS, v, "scripts", "relay.js")).find(fs.existsSync); } catch {} })();
 
 // Environnement vierge par test.
-function monde(limite = "1000") {
+function monde(limite = "1000", nomVar = null) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "am-test-")), tmp = path.join(home, "tmp");
   fs.mkdirSync(tmp);
   const dossier = path.join(home, ".claude", "projects", "proj");
   fs.mkdirSync(dossier, { recursive: true });
-  const env = { ...process.env, HOME: home, USERPROFILE: home, TEMP: tmp, TMP: tmp, CONTEXT_RELAY_TOKENS: limite };
+  // les deux noms par défaut : context-relay lit CONTEXT_RELAY_LIMIT depuis 1.6.3, CONTEXT_RELAY_TOKENS avant
+  const env = { ...process.env, HOME: home, USERPROFILE: home, TEMP: tmp, TMP: tmp };
+  delete env.CONTEXT_RELAY_LIMIT; delete env.CONTEXT_RELAY_TOKENS;
+  for (const n of nomVar ? [nomVar] : ["CONTEXT_RELAY_LIMIT", "CONTEXT_RELAY_TOKENS"]) env[n] = limite;
   const transcript = (tokens) => {
     const f = path.join(dossier, "s.jsonl");
     fs.writeFileSync(f, JSON.stringify({ type: "assistant", message: { usage: { input_tokens: tokens, output_tokens: 1 } } }) + "\n");
@@ -64,6 +67,13 @@ test("seuil : rappel « Modèle conseillé » une seule fois, puis silence", () 
   assert.match(a.additionalContext, /Modèle conseillé/);
   assert.match(a.additionalContext, /start_session/);
   assert.equal(m.hook("PostToolUse", "A", tr), null);
+});
+
+test("seuil : lu dans CONTEXT_RELAY_LIMIT (nouveau nom) comme dans CONTEXT_RELAY_TOKENS (ancien)", () => {
+  for (const nom of ["CONTEXT_RELAY_LIMIT", "CONTEXT_RELAY_TOKENS"]) {
+    const m = monde("1000", nom);
+    assert.ok(m.hook("PostToolUse", "A", m.transcript(1500)), nom);
+  }
 });
 
 test("seuil : silence si déjà relayée ou si le relais est désactivé", () => {

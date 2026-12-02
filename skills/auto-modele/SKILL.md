@@ -46,7 +46,7 @@ Modèle de la session principale : une session ne peut pas changer son propre mo
 
 ## 5. Avec context-relay (relais à 400k de contexte)
 
-Le plugin tiers context-relay ouvre une nouvelle session quand le contexte atteint `CONTEXT_RELAY_TOKENS` (400000 par défaut). Le hook `hook.js` s'y accorde :
+Le plugin tiers context-relay ouvre une nouvelle session quand le contexte atteint `CONTEXT_RELAY_LIMIT` (ancien nom `CONTEXT_RELAY_TOKENS`, 400000 par défaut). Le hook `hook.js` s'y accorde :
 
 - **Les tokens des sous-agents ne comptent pas** dans ce seuil : déléguer les grosses lectures repousse aussi le relais.
 - **Au relais**, le contexte neuf ne casse aucun cache : c'est le seul moment où changer de modèle est gratuit. Écris dans la note « Modèle conseillé : X, effort Y » (jugé sur les prochaines étapes seulement) et passe `model` et `effort` à `start_session`. L'outil ignore un modèle ou un effort **plus fort** que celui de la session : on ne peut que garder ou baisser. Si la suite demande plus fort, l'écrire dans la note et le dire à l'utilisateur.

@@ -3,7 +3,7 @@
 // 2) au seuil de context-relay : rappel de choisir le modèle de la session suivante.
 const fs = require("fs"), path = require("path"), os = require("os"), crypto = require("crypto");
 
-const LIMIT = Number(process.env.CONTEXT_RELAY_TOKENS) || 400000; // même variable et même défaut que context-relay
+const LIMIT = Number(process.env.CONTEXT_RELAY_LIMIT || process.env.CONTEXT_RELAY_TOKENS) || 400000; // même variable et même défaut que context-relay (LIMIT depuis 1.6.3, TOKENS avant)
 const TMP = os.tmpdir();
 const RELAY_DIR = path.join(os.homedir(), ".claude", "context-relay");
 

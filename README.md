@@ -38,7 +38,7 @@ Then open a new session. Sessions already open only load the plugin when they re
 - The new session reads that line instead of re-evaluating the whole request.
 - Subagent tokens don't count toward the relay limit, so delegating heavy reading also delays the relay.
 
-Both plugins read the same `CONTEXT_RELAY_TOKENS` variable. auto-modele works fine without context-relay.
+Both plugins read the same threshold variable, `CONTEXT_RELAY_LIMIT` (the old name `CONTEXT_RELAY_TOKENS` still works). auto-modele works fine without context-relay.
 
 ## Which model to start with
 

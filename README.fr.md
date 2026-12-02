@@ -38,7 +38,7 @@ Ouvre ensuite une nouvelle session. Les sessions déjà ouvertes ne chargent le 
 - La nouvelle session lit cette ligne au lieu de réévaluer toute la demande.
 - Les tokens des sous-agents ne comptent pas dans le seuil du relais : déléguer les grosses lectures repousse aussi le relais.
 
-Les deux plugins lisent la même variable `CONTEXT_RELAY_TOKENS`. auto-modele marche très bien sans context-relay.
+Les deux plugins lisent la même variable de seuil, `CONTEXT_RELAY_LIMIT` (l'ancien nom `CONTEXT_RELAY_TOKENS` marche encore). auto-modele marche très bien sans context-relay.
 
 ## Avec quel modèle démarrer
 

@@ -1,6 +1,6 @@
 {
   "name": "auto-modele",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Pick the cheapest Claude model that gets the job done: shows the model and why at the top of every reply, delegates to cheaper subagents only when it saves usage, and works with context-relay.",
   "author": { "name": "Naylonee", "url": "https://github.com/Naylonee" },
   "homepage": "https://github.com/Naylonee/auto-modele",
