@@ -1,0 +1,11 @@
+{
+  "name": "auto-modele",
+  "owner": { "name": "Naylonee" },
+  "plugins": [
+    {
+      "name": "auto-modele",
+      "source": "./",
+      "description": "Pick the cheapest Claude model that gets the job done, show it at the top of every reply, and delegate to cheaper subagents only when it saves usage."
+    }
+  ]
+}
